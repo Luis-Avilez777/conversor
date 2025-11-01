@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Unidades</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #000;
+      text-align: center;
+      padding: 40px;
+    }
+    input, select, button {
+      margin: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background-color: #22c55e;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background-color: #16a34a;
+    }
+  </style>
+</head>
+<body>
+  <h1>Conversor de Longitudes</h1>
+  <p>Convierte entre milímetros, centímetros y metros.</p>
+
+  <input type="number" id="valor" placeholder="Ingresa un número" oninput="convertir()">
+  <br>
+  <label>De:</label>
+  <select id="unidadFrom" onchange="convertir()">
+    <option value="mm">Milímetros (mm)</option>
+    <option value="cm">Centímetros (cm)</option>
+    <option value="m">Metros (m)</option>
+  </select>
+  <label>A:</label>
+  <select id="unidadTo" onchange="convertir()">
+    <option value="mm">Milímetros (mm)</option>
+    <option value="cm">Centímetros (cm)</option>
+    <option value="m">Metros (m)</option>
+  </select>
+
+  <br>
+  <input type="text" id="resultado" readonly placeholder="Resultado aparecerá aquí">
+  <br>
+  <button onclick="swapUnits()">Intercambiar</button>
+  <button onclick="limpiarConv()">Limpiar</button>
+  <br><br>
+  <a href="index.html">Volver al inicio</a>
+
+  <script>
+    function factor(unit) {
+      if (unit === 'mm') return 0.001;
+      if (unit === 'cm') return 0.01;
+      return 1;
+    }
+
+    function convertir() {
+      const valor = parseFloat(document.getElementById('valor').value);
+      const from = document.getElementById('unidadFrom').value;
+      const to = document.getElementById('unidadTo').value;
+      const resultado = document.getElementById('resultado');
+      if (isNaN(valor)) {
+        resultado.value = '';
+        return;
+      }
+      const metros = valor * factor(from);
+      const final = metros / factor(to);
+      resultado.value = final.toFixed(4) + ' ' + to;
+    }
+
+    function swapUnits() {
+      const from = document.getElementById('unidadFrom');
+      const to = document.getElementById('unidadTo');
+      const temp = from.value;
+      from.value = to.value;
+      to.value = temp;
+      convertir();
+    }
+
+    function limpiarConv() {
+      document.getElementById('valor').value = '';
+      document.getElementById('resultado').value = '';
+    }
+  </script>
+</body>
+</html>
